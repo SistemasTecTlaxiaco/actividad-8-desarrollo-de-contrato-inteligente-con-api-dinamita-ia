@@ -12,32 +12,6 @@ El contrato inteligente fue desarrollado y desplegado en la red de prueba oficia
 El despliegue permite la ejecución de funciones del contrato mediante un identificador único (**Contract ID**), el cual puede ser consultado y verificado en un explorador de bloques de Stellar.
 
 ## 🔹 Despliegue
-use soroban_sdk::{
-    contract, contractimpl, contracttype, symbol_short, Env, Address
-};
-use soroban_sdk::token::Client as TokenClient;
-
-// Estructura de custodia
-#[contracttype]
-#[derive(Clone)]
-pub struct Escrow {
-    pub buyer: Address,
-    pub seller: Address,
-    pub amount: i128,
-    pub released: bool,
-}
-
-// Clave de almacenamiento
-#[contracttype]
-pub enum DataKey {
-    Escrow,
-}
-
-#[contract]
-pub struct EscrowContract;
-
-#[contractimpl]
-impl EscrowContract {
 
     // Crear depósito en custodia
     pub fn deposit(
